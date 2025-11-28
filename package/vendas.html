@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas</title>
+    <link rel="icon" type="image/png" href="download.jpeg">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="cadastrovendas.css">
+
+    <script src="vendas.js" defer></script>
+</head>
+<body>
+    <button id="toggle-btn" onclick="toggleMenu()">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+    <aside id="Menu-lateral">
+        <h2>Ascamare</h2>
+    <ul>
+        <li><i class="fa-solid fa-gauge"></i><a href="dash.html">Dashboard</a></li>
+        <li><i class="fa-solid fa-clipboard"></i><a href="produtos.html">Novo Material</a></li>
+        <li><i class="fa-solid fa-tag"></i><a href="estoque.html">Estoque</a></li>
+        <li><i class="fa-solid fa-plus"></i><a href="clientes-cadastro.html">Cadastro Clientes</a></li>
+        <li><i class="fa-solid fa-user"></i><a href="clientes.html">Clientes</a></li>
+            <li><a href="cadastrovendas.html"><i class="fa-solid fa-cart-shopping"></i>Cadastro de Vendas</a></li>
+        <li><i class="fa-brands fa-dollar-sign"></i><a href="vendas.html">Vendas</a></li>
+    </ul>
+    </aside>
+
+    <main id="conteudo-principal">
+        <h2 class="lista">Vendas</h2>
+
+<section class="tabela-container">
+    <h3>Filtros</h3>
+
+    <div class="filtros-linha">
+
+        <div class="filtro-card">
+            <label for="filtro-data">Data da venda</label>
+            <input type="date" id="filtro-data">
+        </div>
+
+        <div class="filtro-card">
+            <label for="filtro-tipo">Tipo de pagamento</label>
+            <select id="filtro-tipo">
+                <option value="">Todos</option>
+                <option value="pix">PIX</option>
+                <option value="credito">Cartão de crédito</option>
+                <option value="debito">Cartão de débito</option>
+                <option value="dinheiro">Dinheiro</option>
+            </select>
+        </div>
+
+        <div class="filtro-card">
+            <label for="filtro-condicao">Condição</label>
+            <select id="filtro-condicao">
+                <option value="">Todas</option>
+                <option value="avista">À vista</option>
+                <option value="parcelado">Parcelado</option>
+            </select>
+        </div>
+
+        <div class="filtro-card filtro-longo">
+            <label for="filtro-cliente">Buscar cliente</label>
+            <input type="text" id="filtro-cliente" placeholder="Digite parte do nome do cliente...">
+        </div>
+
+        <div class="filtro-acao">
+            <button type="button" id="btn-limpar-filtros">
+                <i class="fa-solid fa-broom"></i> Limpar filtros
+            </button>
+        </div>
+    </div>
+</section>
+
+
+
+        <section class="tabela-container">
+            <h3>Lista de vendas</h3>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 10px;">
+                <p style="font-size: 0.9rem;">
+                    <strong>Vendas encontradas:</strong> <span id="resumo-qtd">0</span>
+                    &nbsp;|&nbsp;
+                    <strong>Total filtrado:</strong> R$ <span id="resumo-total">0,00</span>
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Tipo</th>
+                        <th>Condição</th>
+                        <th style="text-align: right;">Total (R$)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-vendas">
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+function toggleMenu() {
+    const menu = document.getElementById("Menu-lateral");
+    const conteudo = document.getElementById("conteudo-principal");
+    const titulo = document.querySelector("h2.lista");
+    const btn = document.getElementById("toggle-btn");
+
+    menu.classList.toggle("fechado");
+    conteudo.classList.toggle("full");
+    titulo.classList.toggle("full");
+    btn.classList.toggle("closed");
+}
+</script>
+
+</body>
+</html>

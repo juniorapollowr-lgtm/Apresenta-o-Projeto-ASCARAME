@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="download.jpeg">
+    <script src="https://kit.fontawesome.com/fa4cc9501a.js" crossorigin="anonymous"></script>
+    <script src="script1.js" defer></script>
+    <link rel="stylesheet" href="estoque.css">
+    <title>Estoque</title>
+</head>
+<body>
+
+<button id="toggle-btn" class="open">☰</button>
+
+<aside id="Menu-lateral">
+    <h2>Ascamare</h2>
+    <ul>
+        <li><i class="fa-solid fa-gauge"></i><a href="dash.html">Dashboard</a></li>
+        <li><i class="fa-solid fa-clipboard"></i><a href="produtos.html">Novo Material</a></li>
+        <li><i class="fa-solid fa-tag"></i><a href="estoque.html">Estoque</a></li>
+        <li><i class="fa-solid fa-plus"></i><a href="clientes-cadastro.html">Cadastro Clientes</a></li>
+        <li><i class="fa-solid fa-user"></i><a href="clientes.html">Clientes</a></li>
+            <li><a href="cadastrovendas.html"><i class="fa-solid fa-cart-shopping"></i>Cadastro de Vendas</a></li>
+        <li><i class="fa-brands fa-dollar-sign"></i><a href="vendas.html">Vendas</a></li>
+    </ul>
+</aside>
+
+<main id="conteudo-principal">
+
+    <h2 class="lista">Lista de Materiais</h2>
+
+    <p class="subtitulo">
+        <span class="status ativo">Válido</span>
+        <span class="status inativo">Inválido</span>
+    </p>
+
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Descrição</th>
+                    <th>Material</th>
+                    <th>Valor</th>
+                    <th>Qtde</th>
+                    <th>Un. Medida</th>
+                    <th>Valor Total</th>
+                    <th>Data entrega</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            </tbody>
+        </table>
+
+        <div class="paginacao">
+            <button>&laquo;</button>
+            <button>&lt;</button>
+            <button class="ativo">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <button>&gt;</button>
+            <button>&raquo;</button>
+        </div>
+    </div>
+</main>
+
+<script>
+    const menu = document.getElementById("Menu-lateral");
+    const btn = document.getElementById("toggle-btn");
+    const conteudo = document.getElementById("conteudo-principal");
+    const titulo = document.querySelector("h2.lista");
+
+    btn.addEventListener("click", () => {
+        menu.classList.toggle("fechado");
+        conteudo.classList.toggle("full");
+        titulo.classList.toggle("full");
+
+        btn.classList.toggle("closed");
+
+        if (menu.classList.contains("fechado")) {
+            btn.textContent = "›"; 
+        } else {
+            btn.textContent = "☰";
+        }
+    });
+</script>
+
+</body>
+</html>

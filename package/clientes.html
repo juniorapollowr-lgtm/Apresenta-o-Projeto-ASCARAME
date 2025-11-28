@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/fa4cc9501a.js" crossorigin="anonymous"></script>
+    <link rel="icon" type="image/png" href="download.jpeg">
+
+    <link rel="stylesheet" href="estoque.css">
+
+    <script src="script-consulta-cliente.js" defer></script>
+    
+    <title>Clientes</title>
+</head>
+<body>
+
+<button id="toggle-btn" class="open">☰</button>
+
+<aside id="Menu-lateral">
+    <h2>Ascamare</h2>
+    <ul>
+        <li><i class="fa-solid fa-gauge"></i><a href="dash.html">Dashboard</a></li>
+        <li><i class="fa-solid fa-clipboard"></i><a href="produtos.html">Novo Material</a></li>
+        <li><i class="fa-solid fa-tag"></i><a href="estoque.html">Estoque</a></li>
+        <li><i class="fa-solid fa-plus"></i><a href="clientes-cadastro.html">Cadastro Clientes</a></li>
+        <li><i class="fa-solid fa-user"></i><a href="clientes.html">Clientes</a></li>
+            <li><a href="cadastrovendas.html"><i class="fa-solid fa-cart-shopping"></i>Cadastro de Vendas</a></li>
+        <li><i class="fa-brands fa-dollar-sign"></i><a href="vendas.html">Vendas</a></li>
+    </ul>
+</aside>
+
+<main id="conteudo-principal">
+
+    <h2 class="lista">Lista de Clientes</h2>
+
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CPF/CNPJ</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Endereço</th>
+                    <th>Cidade</th>
+                    <th>Estado</th>
+                    <th>CEP</th>
+                </tr>
+            </thead>
+            <tbody id="clientes-tbody">
+            </tbody>
+        </table>
+
+        <div class="paginacao">
+            <button>&laquo;</button>
+            <button>&lt;</button>
+            <button class="ativo">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <button>&gt;</button>
+            <button>&raquo;</button>
+        </div>
+    </div>
+</main>
+
+
+<script>
+    const menu = document.getElementById("Menu-lateral");
+    const btn = document.getElementById("toggle-btn");
+    const conteudo = document.getElementById("conteudo-principal");
+
+    btn.addEventListener("click", () => {
+        menu.classList.toggle("fechado");
+        conteudo.classList.toggle("full");
+
+        btn.classList.toggle("closed");
+
+        if (menu.classList.contains("fechado")) {
+            btn.textContent = "›";  // abre
+        } else {
+            btn.textContent = "☰";  // fecha
+        }
+    });
+</script>
+
+</body>
+</html>

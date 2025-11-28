@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Vendas</title>
+    <link rel="icon" type="image/png" href="download.jpeg">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="cadastrovendas.css">
+
+    <script src="cadastro-vendas.js" defer></script>
+</head>
+<body>
+    <aside id="Menu-lateral">
+        <h2>Ascamare</h2>
+    <ul>
+        <li><i class="fa-solid fa-gauge"></i><a href="dash.html">Dashboard</a></li>
+        <li><i class="fa-solid fa-clipboard"></i><a href="produtos.html">Novo Material</a></li>
+        <li><i class="fa-solid fa-tag"></i><a href="estoque.html">Estoque</a></li>
+        <li><i class="fa-solid fa-plus"></i><a href="clientes-cadastro.html">Cadastro Clientes</a></li>
+        <li><i class="fa-solid fa-user"></i><a href="clientes.html">Clientes</a></li>
+            <li><a href="cadastrovendas.html"><i class="fa-solid fa-cart-shopping"></i>Cadastro de Vendas</a></li>
+        <li><i class="fa-brands fa-dollar-sign"></i><a href="vendas.html">Vendas</a></li>
+    </ul>
+    </aside>
+
+    <main id="conteudo-principal">
+        <h2 class="lista">Cadastro de Vendas</h2>
+
+        <section class="tabela-container" id="dados-venda">
+            <h3 style="margin-bottom: 12px;">Dados da venda</h3>
+
+            <form id="form-venda">
+                <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+
+                    <div style="flex: 1 1 160px; min-width: 140px;">
+                        <label for="numero-venda">Nº Venda</label><br>
+                        <input type="text" id="numero-venda" name="numero_venda"
+                               placeholder="Automático" disabled>
+                    </div>
+
+                    <div style="flex: 2 1 260px; min-width: 220px;">
+                        <label for="cliente-venda">Cliente</label><br>
+
+                        <input 
+                            type="text" 
+                            id="busca-cliente" 
+                            placeholder="Buscar por código ou nome..."
+                            style="width: 100%; height: 34px; margin-bottom: 6px; border-radius: 8px; border: 1px solid #d1d5db; padding: 0 8px;"
+                        >
+
+                        <select id="cliente-venda" name="cliente_id"
+                                style="width: 100%; height: 40px; border-radius: 8px; border: 1px solid #d1d5db; padding: 0 8px;">
+                            <option value="">Selecione um cliente</option>
+                        </select>
+                    </div>
+
+                    <div style="flex: 1 1 180px; min-width: 160px;">
+                        <label for="data-venda">Data</label><br>
+                        <input type="date" id="data-venda" name="data_venda">
+                    </div>
+
+                    <div style="flex: 1 1 200px; min-width: 180px;">
+                        <label for="tipo-pagamento">Tipo de pagamento</label><br>
+                        <select id="tipo-pagamento" name="tipo_pagamento" style="width: 100%; height: 40px; border-radius: 8px; border: 1px solid #d1d5db; padding: 0 8px;">
+                            <option value="">Selecione</option>
+                            <option value="pix">PIX</option>
+                            <option value="credito">Cartão de crédito</option>
+                            <option value="debito">Cartão de débito</option>
+                            <option value="dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+
+                    <div style="flex: 1 1 200px; min-width: 180px;">
+                        <label for="condicao-pagamento">Condição</label><br>
+                        <select id="condicao-pagamento" name="condicao_pagamento" style="width: 100%; height: 40px; border-radius: 8px; border: 1px solid #d1d5db; padding: 0 8px;">
+                            <option value="">Selecione</option>
+                            <option value="avista">À vista</option>
+                            <option value="parcelado">Parcelado</option>
+                        </select>
+                    </div>
+
+                    <div style="flex: 1 1 140px; min-width: 130px;">
+                        <label for="desconto-venda">Desconto (%)</label><br>
+                        <input type="number" id="desconto-venda" name="desconto" min="0" max="100" value="0">
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <label for="obs-venda">Observações</label><br>
+                    <textarea id="obs-venda" name="observacoes" rows="3"
+                              style="width: 100%; border-radius: 8px; border: 1px solid #d1d5db; padding: 8px; resize: vertical;"></textarea>
+                </div>
+            </form>
+        </section>
+
+        <section class="tabela-container" style="margin-top: 24px;">
+            <h3 style="margin-bottom: 12px;">Itens da venda</h3>
+
+            <div id="linha-add-item" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px;">
+
+                <div style="flex: 2 1 260px; min-width: 220px;">
+                    <label for="produto-venda">Produto</label><br>
+
+                    <input 
+                        type="text" 
+                        id="busca-produto" 
+                        placeholder="Buscar por código ou nome..."
+                        style="width: 100%; height: 34px; margin-bottom: 6px; border-radius: 8px; border: 1px solid #d1d5db; padding: 0 8px;"
+                    >
+
+                    <select id="produto-venda" name="produto_id"
+                            style="width: 100%; height: 40px; border-radius: 8px; border: 1px solid #d1d5db; padding: 0 8px;">
+                        <option value="">Selecione um produto</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1 1 120px; min-width: 100px;">
+                    <label for="quantidade-produto">Quantidade</label><br>
+                    <input type="number" id="quantidade-produto" name="quantidade" min="1" value="1">
+                </div>
+
+                <div style="flex: 1 1 140px; min-width: 120px;">
+                    <label for="estoque-atual">Estoque</label><br>
+                    <input type="text" id="estoque-atual" name="estoque_atual" placeholder="-" disabled>
+                </div>
+
+                <div style="flex: 1 1 140px; min-width: 130px;">
+                    <label for="valor-unitario">Valor unitário (R$)</label><br>
+                    <input type="number" id="valor-unitario" name="valor_unitario" min="0" step="0.01" placeholder="0,00">
+                </div>
+
+                <div style="flex: 1 1 140px; min-width: 130px;">
+                    <label for="subtotal-item">Subtotal (R$)</label><br>
+                    <input type="text" id="subtotal-item" name="subtotal_item" placeholder="0,00" disabled>
+                </div>
+
+                <div style="flex: 0 0 auto;">
+                    <button type="button" id="btn-adicionar-item">
+                        <i class="fa-solid fa-plus"></i> Adicionar
+                    </button>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Valor unitário (R$)</th>
+                        <th>Subtotal (R$)</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-itens-venda">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="tabela-container" style="margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+            
+            <div style="flex: 1 1 220px; min-width: 200px;">
+                <p><strong>Total bruto:</strong> R$ <span id="total-bruto">0,00</span></p>
+                <p><strong>Desconto:</strong> <span id="total-desconto">0%</span></p>
+                <p><strong>Total final:</strong> R$ <span id="total-final">0,00</span></p>
+            </div>
+
+            <div style="flex: 0 0 auto; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" id="btn-cancelar-venda" style="background: #ef4444;">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                </button>
+                <button type="button" id="btn-salvar-venda">
+                    <i class="fa-solid fa-check"></i> Finalizar venda
+                </button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/fa4cc9501a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="download.jpeg">
+    <title>Visão Geral</title>
+</head>
+<body>
+
+<button id="toggle-btn" class="open">☰</button>
+
+<aside id="Menu-lateral">
+    <h2>Ascamare</h2>
+
+    <ul>
+        <li><i class="fa-solid fa-gauge"></i><a href="dash.html">Dashboard</a></li>
+        <li><i class="fa-solid fa-clipboard"></i><a href="produtos.html">Novo Material</a></li>
+        <li><i class="fa-solid fa-tag"></i><a href="estoque.html">Estoque</a></li>
+        <li><i class="fa-solid fa-plus"></i><a href="clientes-cadastro.html">Cadastro Clientes</a></li>
+        <li><i class="fa-solid fa-user"></i><a href="clientes.html">Clientes</a></li>
+            <li><a href="cadastrovendas.html"><i class="fa-solid fa-cart-shopping"></i>Cadastro de Vendas</a></li>
+        <li><i class="fa-brands fa-dollar-sign"></i><a href="vendas.html">Vendas</a></li>
+    </ul>
+</aside>
+
+<h2 id="Visão"></h2>
+
+<main id="conteudo-principal" class="conteudo">
+
+    <input type="search" id="pesquisar" placeholder="Buscar">
+    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+
+    <div id="dashboard-cards">
+
+        <div class="card">
+            <a href="vendas.html">
+                <i class="fa-solid fa-money-check-dollar"></i>
+                <p>Vendas</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="clientes.html">
+                <i class="fa-solid fa-user"></i>
+                <p>Clientes</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="estoque.html">
+                <i class="fa-solid fa-tag"></i>
+                <p>Produtos em estoque</p>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="cadastrovendas.html">
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+                <p>Nova Venda</p>
+            </a>
+        </div>
+
+    </div>
+
+</main>
+<script>
+const menu = document.getElementById("Menu-lateral");
+const btn = document.getElementById("toggle-btn");
+const conteudo = document.getElementById("conteudo-principal");
+const titulo = document.getElementById("Visão");
+
+btn.addEventListener("click", () => {
+    menu.classList.toggle("fechado");
+    conteudo.classList.toggle("full");
+    titulo.classList.toggle("full");
+
+    btn.classList.toggle("closed");
+
+    if (menu.classList.contains("fechado")) {
+        btn.textContent = "›";
+    } else {
+        btn.textContent = "☰"; 
+    }
+});
+
+</script>
+
+</body>
+</html>

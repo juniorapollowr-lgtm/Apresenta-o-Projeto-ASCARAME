@@ -1,0 +1,230 @@
+*{
+    margin: 0;
+    padding: 0;
+     box-sizing: border-box;
+}
+
+
+#Menu-lateral {
+    width: 150px;
+    height: 100vh;
+    background-image: linear-gradient(#161618, #2E8A71);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    border-radius: 9px;
+    
+    
+}
+
+
+ul li {
+    list-style: none;
+    color: white;
+    margin: 7px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    
+
+}
+
+a{
+    color: white;
+    text-decoration: none;
+}
+
+i{
+    margin-right: 9px;
+}
+
+h2{
+    color: white;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    text-align: center;
+    justify-content: center;
+}
+
+ul li:hover{
+    color: white;
+    background-color: #2E8A71;
+    border-radius: 9px;
+}
+
+
+
+
+body{
+    display: flex;
+}
+
+
+#conteudo-principal{
+     margin-left: 20px;
+     flex-grow: 1;
+}
+
+
+
+
+.tabela-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin: 20px;
+    overflow-x: auto;
+}
+
+.tabela-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela-container th, 
+.tabela-container td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabela-container th {
+    background-color: #f5f5f5;
+}
+
+.status {
+    font-size: 12px;
+    margin-left: 10px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    color: white;
+}
+
+.status.ativo {
+    background-color: #3CB043;
+}
+
+.status.vencido {
+    background-color: #FF5E5E;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.ativo {
+    background-color: #3CB043;
+}
+
+.dot.vencido {
+    background-color: #A9A9A9;
+}
+
+button.editar {
+    background-color: #FFA500;
+    border: none;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+button.ver {
+    background-color: #00CFFF;
+    border: none;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+button.excluir {
+    background-color: #FF4C4C;
+    border: none;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.paginacao {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.paginacao button {
+    background-color: #f1f1f1;
+    border: none;
+    color: #333;
+    padding: 8px 12px;
+    margin: 0 2px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.paginacao button.ativo {
+    background-color: #2E8A71;
+    color: white;
+}
+
+#toggle-btn {
+    position: fixed;
+    top: 15px;
+    left: 160px; 
+    z-index: 999;
+    background-color: #2E8A71;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 3px 6px;
+    transition: 0.3s ease;
+}
+
+#toggle-btn.closed {
+    left: 10px;
+}
+
+#Menu-lateral {
+    transition: transform 0.3s ease;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+#Menu-lateral.fechado {
+    transform: translateX(-160px);
+}
+
+#conteudo-principal {
+    transition: margin-left 0.3s ease;
+    margin-left: 180px;
+}
+
+#conteudo-principal.full {
+    margin-left: 40px;
+}
+
+h2.lista,
+#Visão {
+    transition: margin-left 0.3s ease;
+    margin-left: 180px;
+}
+
+h2.lista.full,
+#Visão.full {
+    margin-left: 40px;
+}
+ 
+
+
+
+
+
+
